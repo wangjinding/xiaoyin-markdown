@@ -242,6 +242,8 @@
   .foot a:hover{color:var(--blue)}
   .foot .sp{margin-left:auto}
   .foot .sep{color:var(--line)}
+  .dl-missing{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
+  .dl-missing::after{content:"（暂未提供）";font-size:12px;opacity:.8}
 </style>
 </head>
 <body>
@@ -265,7 +267,7 @@
 <!-- ══════════ HERO ══════════ -->
 <div class="kv">
   <div class="wrap kv-in">
-    <div class="kv-tag"><i class="dot"></i><span>v<span data-ver>2.6.7</span> 已发布 · <b>支持在线升级</b></span></div>
+    <div class="kv-tag"><i class="dot"></i><span>v<span data-ver>2.6.8</span> 已发布 · <b>支持在线升级</b></span></div>
     <h1>写 Markdown，<br><em>就是好用！</em></h1>
     <p class="kv-sub">
       一个纯本地的 Markdown 编辑器，<span class="nw">Windows / macOS / Linux</span> <b class="nw">三端同源</b>。<br>
@@ -501,7 +503,7 @@
         <a class="btn btn-line" data-dl="mac-arm" href="/download/latest-setup.exe" download>Apple Silicon</a>
         <a class="btn btn-line" data-dl="mac-x64" href="/download/latest-setup.exe" download style="margin-top:8px">Intel</a>
       </div>
-      <div class="dl-card" data-plat="linux" hidden>
+      <div class="dl-card">
         <h3>Linux</h3>
         <div class="dl-size">AppImage / deb · x86_64</div>
         <p>
@@ -575,7 +577,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 小银 · 小银 Markdown v<span data-ver>2.6.7</span> · MIT</span>
+    <span>© 2026 小银 · 小银 Markdown v<span data-ver>2.6.8</span> · MIT</span>
     <span class="sp"></span>
     <a href="https://github.com/wangjinding/xiaoyin-markdown" target="_blank" rel="noopener">GitHub</a>
     <span class="sep">|</span>
@@ -623,6 +625,21 @@
       });
     })
     .catch(() => {});
+</script>
+
+<script>
+  // 下载文件存在性探测：404 的按钮禁用并标注，避免访客下到错误页
+  document.querySelectorAll('a[href^="/download/"]').forEach((a) => {
+    const url = a.getAttribute('href');
+    fetch(url, { method: 'HEAD', cache: 'no-store' })
+      .then((r) => {
+        if (r.ok) return;
+        a.classList.add('dl-missing');
+        a.dataset.missing = '1';
+        a.addEventListener('click', (e) => { e.preventDefault(); }, true);
+      })
+      .catch(() => {});
+  });
 </script>
 </body>
 </html>
