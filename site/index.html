@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小银 Markdown — 纯本地 Markdown 编辑器 · Windows / macOS / Linux</title>
-<meta name="description" content="小银 Markdown：纯本地的 Markdown 编辑器，Windows / macOS / Linux 三端同源。实时预览、多标签/多窗口、章节大纲、查找高亮，支持在线升级。不联网、不登录、不收集任何数据。">
+<title>小银 Markdown — 纯本地 Markdown 编辑器 · Windows 桌面版</title>
+<meta name="description" content="小银 Markdown：纯本地的 Markdown 编辑器，Windows 桌面版。实时预览、多标签/多窗口、章节大纲、查找高亮，支持在线升级。不联网、不登录、不收集任何数据。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -242,8 +242,6 @@
   .foot a:hover{color:var(--blue)}
   .foot .sp{margin-left:auto}
   .foot .sep{color:var(--line)}
-  .dl-missing{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
-  .dl-missing::after{content:"（暂未提供）";font-size:12px;opacity:.8}
 </style>
 </head>
 <body>
@@ -270,21 +268,21 @@
     <div class="kv-tag"><i class="dot"></i><span>v<span data-ver>2.6.8</span> 已发布 · <b>支持在线升级</b></span></div>
     <h1>写 Markdown，<br><em>就是好用！</em></h1>
     <p class="kv-sub">
-      一个纯本地的 Markdown 编辑器，<span class="nw">Windows / macOS / Linux</span> <b class="nw">三端同源</b>。<br>
+      一个纯本地的 Markdown 编辑器，<span class="nw">Windows 桌面版</span>。<br>
       左边写、右边看，实时预览、多标签、章节大纲、查找高亮，打开就能写。
     </p>
     <div class="kv-meta">
       <i>基础功能全免费</i><i>不联网 · 不登录</i><i>不收集任何数据</i>
     </div>
     <div class="kv-cta">
-      <a class="btn btn-blue" data-dl="setup" href="/download/latest-setup.exe" download>↓ 免费下载</a>
+      <a class="btn btn-blue" data-dl="setup" href="/download/xymd_2.6.8.exe" download>↓ 免费下载</a>
       <a class="btn btn-line" href="#scene">看看功能</a>
     </div>
-    <p class="kv-plat">Windows 10/11 · macOS 11+ · Linux x86_64 · 支持在线升级</p>
+    <p class="kv-plat">Windows 10 / 11 · x64 · 支持在线升级</p>
 
     <div class="badges">
       <div class="badge"><span class="tick">✓</span>纯本地运行</div>
-      <div class="badge"><span class="tick">✓</span>三端同源</div>
+      <div class="badge"><span class="tick">✓</span>Windows 原生</div>
       <div class="badge"><span class="tick">✓</span>零依赖渲染引擎</div>
       <div class="badge"><span class="tick">✓</span>无账号 · 无遥测</div>
       <div class="badge"><span class="tick">✓</span>MIT 开源</div>
@@ -483,35 +481,7 @@
           装完 <b>双击 .md 默认用它打开</b>（.markdown / .mdown / .mkd / .mdwn 同理），
           开始菜单有快捷方式，可在「设置 → 应用」里正常卸载。
         </p>
-        <a class="btn btn-blue" data-dl="setup" href="/download/latest-setup.exe" download>下载安装包 .exe</a>
-      </div>
-      <div class="dl-card">
-        <h3>免安装版</h3>
-        <div class="dl-size">单个 exe · 免安装</div>
-        <p>
-          放哪都能跑，<b>不写注册表、不改文件关联</b>。适合放 U 盘，或不想在系统里留痕迹的时候。
-        </p>
-        <a class="btn btn-line" data-dl="portable" href="/download/latest-portable.exe" download>下载便携版 .exe</a>
-      </div>
-      <div class="dl-card" data-plat="mac" hidden>
-        <h3>macOS</h3>
-        <div class="dl-size">.dmg · Apple Silicon / Intel</div>
-        <p>
-          拖进「应用程序」即可。未做苹果开发者签名，首次打开需<b>右键 → 打开</b>（或
-          在终端执行 <code>xattr -dr com.apple.quarantine /Applications/XiaoyinMarkdown.app</code>）。
-        </p>
-        <a class="btn btn-line" data-dl="mac-arm" href="/download/latest-setup.exe" download>Apple Silicon</a>
-        <a class="btn btn-line" data-dl="mac-x64" href="/download/latest-setup.exe" download style="margin-top:8px">Intel</a>
-      </div>
-      <div class="dl-card">
-        <h3>Linux</h3>
-        <div class="dl-size">AppImage / deb · x86_64</div>
-        <p>
-          AppImage 免安装，<code>chmod +x</code> 后双击即可；deb 适合 Debian / Ubuntu 系。
-          需要系统里有 WebKitGTK 4.1。
-        </p>
-        <a class="btn btn-line" data-dl="linux-appimage" href="/download/latest-setup.exe" download>AppImage</a>
-        <a class="btn btn-line" data-dl="linux-deb" href="/download/latest-setup.exe" download style="margin-top:8px">.deb</a>
+        <a class="btn btn-blue" data-dl="setup" href="/download/xymd_2.6.8.exe" download>下载安装包 .exe</a>
       </div>
       <div class="dl-card">
         <h3>源码 / 旧版</h3>
@@ -525,7 +495,7 @@
     </div>
     <div class="note">
       <span class="note-ic">i</span>
-      <div>三个平台都<b>未做代码签名</b>：Windows 首次运行会提示「未知发布者」，点「更多信息 → 仍要运行」；macOS 需<b>右键 → 打开</b>（或在终端执行 <code>xattr -dr com.apple.quarantine /Applications/XiaoyinMarkdown.app</code>）。Windows 10 若缺 WebView2，安装程序会自动下载。</div>
+      <div>安装包<b>未做代码签名</b>：Windows 首次运行会提示「未知发布者」，点「更多信息 → 仍要运行」即可。Windows 10 若缺 WebView2，安装程序会自动下载。</div>
     </div>
   </div>
 </section>
@@ -536,8 +506,8 @@
     <div class="sec-head">
       <h2>关于<em>小银 Markdown</em></h2>
       <p>
-        Rust + Tauri 2，界面是同一套自写的零依赖 Markdown 渲染引擎 ——
-        Windows / macOS / Linux <b>三端同源</b>：一份渲染代码、一套快捷键、一致的界面。
+        Rust + Tauri 2，界面是一套自写的零依赖 Markdown 渲染引擎 ——
+        专为 <b>Windows 桌面</b>打造：轻量、启动快、装完就能用。
       </p>
     </div>
 
@@ -546,31 +516,22 @@
         <b>支持平台</b>
         <span>
           <span class="plat-chip">Windows 10 / 11 x64</span>
-          <span class="plat-chip">macOS 11+ · Apple Silicon / Intel</span>
-          <span class="plat-chip">Linux x86_64 · AppImage / deb</span>
         </span>
       </div>
       <div class="plat-row">
         <b>在线升级</b>
         <span>软件内点状态栏右下角「检查更新」→ 下载 → 校验签名 → 覆盖安装 → 自动重启。</span>
       </div>
-      <div class="plat-row">
-        <b>平台差异</b>
-        <span>文件树右键「复制文件」：Windows 复制的是<b>文件本身</b>（能直接粘到资源管理器 / 微信）；
-              macOS 与 Linux 的系统剪贴板没有通用文件格式，退化为复制<b>路径文本</b>。
-              「在文件管理器中显示」三端都支持。</span>
-      </div>
-      <div class="plat-row">
+            <div class="plat-row">
         <b>体积</b>
-        <span>Windows 安装包约 2 MB、Linux deb 约 3 MB（用系统 WebView）；AppImage 与 dmg 为了免依赖
-              会自带运行时，会大很多。</span>
+        <span>Windows 安装包约 2 MB（使用系统 WebView2，体积很小）。</span>
       </div>
     </div>
 
     <div class="grid">
       <div class="card"><h3><span class="ico">✓</span>隐私</h3><p>不联网、不登录、不收集数据。唯一的网络行为是你点预览里的外部链接，以及手动点「检查更新」。</p></div>
       <div class="card"><h3><span class="ico">⚖</span>许可</h3><p>MIT License，可自由使用、修改、分发。</p></div>
-      <div class="card"><h3><span class="ico">⌨</span>自己改</h3><p>克隆仓库后 <code>npm install</code> 再 <code>npm start</code>；三端打包见 README 的「三端支持」。</p></div>
+      <div class="card"><h3><span class="ico">⌨</span>自己改</h3><p>克隆仓库后 <code>npm install</code> 再 <code>npx tauri build</code> 即可自行打包。</p></div>
     </div>
   </div>
 </section>
@@ -604,11 +565,6 @@
       // 下载文件名带版本号：xymd_2.6.2.exe / xymd_2.6.2_portable.exe
       const map = {
         setup: `xymd_${m.version}.exe`,
-        portable: `xymd_${m.version}_portable.exe`,
-        'mac-arm': `xymd_${m.version}_aarch64.dmg`,
-        'mac-x64': `xymd_${m.version}_x64.dmg`,
-        'linux-appimage': `xymd_${m.version}_amd64.AppImage`,
-        'linux-deb': `xymd_${m.version}_amd64.deb`,
       };
       Object.entries(map).forEach(([kind, name]) => {
         document.querySelectorAll(`[data-dl="${kind}"]`).forEach((a) => {
@@ -627,19 +583,5 @@
     .catch(() => {});
 </script>
 
-<script>
-  // 下载文件存在性探测：404 的按钮禁用并标注，避免访客下到错误页
-  document.querySelectorAll('a[href^="/download/"]').forEach((a) => {
-    const url = a.getAttribute('href');
-    fetch(url, { method: 'HEAD', cache: 'no-store' })
-      .then((r) => {
-        if (r.ok) return;
-        a.classList.add('dl-missing');
-        a.dataset.missing = '1';
-        a.addEventListener('click', (e) => { e.preventDefault(); }, true);
-      })
-      .catch(() => {});
-  });
-</script>
 </body>
 </html>
