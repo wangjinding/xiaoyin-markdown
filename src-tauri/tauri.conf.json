@@ -68,6 +68,9 @@
         "installerIcon": "icons/icon.ico",
         "uninstallerIcon": "icons/icon.ico",
         "installerHooks": "installer-hooks.nsh"
+      },
+      "wix": {
+        "language": "zh-CN"
       }
     },
     "createUpdaterArtifacts": true,
