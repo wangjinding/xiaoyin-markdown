@@ -628,21 +628,32 @@ function hello(name) {
   async function openInNewWindow(p) {
     if (state.openMode === 'tabs') {
       const r = await api.openPath(p);
-      if (r && r.ok) { openTab(r); toast('已在新标签打开 ' + r.name); return; }
+      if (isOk(r)) { openTab(r); toast('已在新标签打开 ' + (r && r.name)); return; }
     } else {
       try {
         const r = await api.openNewWindow(p);
-        if (r && r.ok) { toast('已在新窗口打开'); return; }
+        if (isOk(r)) { toast('已在新窗口打开'); return; }
       } catch (_) {}
     }
     toast('打开失败');
   }
 
+  /* 统一判断命令结果：Tauri 无返回值命令（Result<(), _>）成功时 invoke 返回 null，
+     不能只用 r.ok 判断，否则会把成功误判为失败 */
+  function isOk(r) {
+    if (r === null || r === undefined) return true;
+    return !!(r && r.ok);
+  }
+
   /* 复制文件本身：走 Windows 原生 CF_HDROP，等同于资源管理器 Ctrl+C */
   async function copyFileItem(p) {
-    const r = await api.copyFile(p);
-    if (r && r.ok) toast('已复制文件，可在文件夹里粘贴');
-    else toast('复制失败：' + ((r && r.error) || '未知错误'));
+    try {
+      const r = await api.copyFile(p);
+      if (isOk(r)) toast('已复制文件，可在文件夹里粘贴');
+      else toast('复制失败：' + ((r && r.error) || '未知错误'));
+    } catch (e) {
+      toast('复制失败：' + ((e && (e.message || e)) || '未知错误'));
+    }
   }
 
   async function copyFileItemAsText(p) {
@@ -657,7 +668,7 @@ function hello(name) {
 
   async function revealTreePath(p) {
     const r = await api.revealPath(p);
-    if (!r || !r.ok) toast('打开失败：' + ((r && r.error) || '未知错误'));
+    if (!isOk(r)) toast('打开失败：' + ((r && r.error) || '未知错误'));
   }
 
   async function copyTreeName(p) {
