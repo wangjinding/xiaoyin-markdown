@@ -1,19 +1,13 @@
 {
-  "version": "2.6.7",
-  "notes": "① 官网改为 xymd.wangjinding.com，旧域名已彻底下线\n② 软件内「检查更新」只连新地址（旧的兜底地址已移除）\n③ 没有功能变化",
-  "pub_date": "2026-11-20T07:18:19Z",
+  "version": "2.6.9",
+  "notes": "① 修复：复制文件时误报「复制失败：未知错误」（实际已复制成功）\n② 本版更换了更新签名密钥，2.6.8 及更早版本请手动下载安装一次，之后自动更新恢复\n③ 无其他功能变化",
+  "pub_date": "2026-12-09T11:31:58Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSWWkrQjVjQnNqN3NRTEZtMm13Yyt2VklWaytPc0FvSzlWdHNpOHlqeUpWeHZiM3FJakJlTUh1NUlKbUM0aGpZTEs5My9lTEthdzhsTy9EblJpRUJZcDJDRURtN3c2YUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MTU4Nzk2CWZpbGU6WGlhb3lpbk1hcmtkb3duXzIuNi43X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyLjYuNwpBUU9OT241MUFLcnRqRXB6Q1RQRERNTXdDNTZDTUlrN2xULzQ2MitXYWVsRmo3dFA1S2Z6WXRWRTR2a1JNOUtkYmFHbU5KRGllYk54eWFSR2JTR3VEZz09Cg==",
-      "url": "https://xymd.wangjinding.com/download/xymd_2.6.7.exe",
-      "size": 2267038,
-      "sha256": "f79909df58ea1c3dce666eca25f2eb62898a787af6e2acfe3576f60813dcaaf9"
-    },
-    "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSWWkrQjVjQnNqN2sxemFOS0orTjU1clJtOE9jeXIrcWdtMTFrZnRNZUJTaTkyb1RPbWF1cHZkVi9CK3A4eVVTdmpnbkdXNXZEL25QK0puSTQrMTFGSnVnOHdiUnBHUWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MTU5MDc5CWZpbGU6WGlhb3lpbk1hcmtkb3duXzIuNi43X2FtZDY0LkFwcEltYWdlCXZlcnNpb246Mi42LjcKakgzakpsM3ZNOGFwUEZjaGxvbUdFSE82ZnVGNjdQSXNMVC9rUzBwR29nSnk0QlZXUlFxYUVJZUFEQ0tJSEJmK3hjRmI1SEw5MmlBanI1MkhPWUlXQ2c9PQo=",
-      "url": "https://xymd.wangjinding.com/download/xymd_2.6.7_amd64.AppImage",
-      "size": 108648952,
-      "sha256": "c559b4e64ca668898a15e22972622a19d5be96ac77adce96c4e60d60b6a90d5f"
+      "size": 2025149,
+      "sha256": "8b341303a40c7c75812344d464effa5247caa6667ad65919f18a87f7faf309b0",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSSjJBRU9ONXRvVTVNU3BiY2gvTm1jd2lQSmlGdXJWT2pJSjAwbVhxRmRGcGUweEpUWHhKUzNYaG1tK2V2VVVpM0c5ZGJGWGRXK0JpT1IrclJSVEpxZ0FJdkhUUDRSOWdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODE1Mzk5CWZpbGU6WGlhb3lpbk1hcmtkb3duXzIuNi45X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyLjYuOQowaFBIdWNlQ24yeTIyeWh1ZFhZTFA1TUMwa0EzZkZPdXFRVEgzODV3VUpnWUdsSFREOVBON3dldG8yQUtxUmVhcXhLKzFlZ0NmYU5nb25xYk5jNFZDZz09Cg==",
+      "url": "https://xymd.wangjinding.com/download/xymd_2.6.9.exe"
     }
   }
 }
