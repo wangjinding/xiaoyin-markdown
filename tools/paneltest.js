@@ -13,6 +13,14 @@ const check = (n, ok, extra) => {
 app.whenReady().then(async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'paneltest-'));
   fs.writeFileSync(path.join(tmp, '文档.md'), '# 文档\n\n正文。\n', 'utf8');
+  /* Electron 测试壳补齐 Tauri 桥接才有的三个接口（仅测试用，不改动产品 preload） */
+  const preloadBase = fs.readFileSync(path.join(__dirname, '..', 'src', 'preload.js'), 'utf8');
+  const preloadTest = path.join(tmp, 'preload-test.js');
+  fs.writeFileSync(preloadTest, preloadBase.replace(
+    "  onCommand: (cb) => ipcRenderer.on('cmd', (_e, name, payload) => cb(name, payload))",
+    "  onCommand: (cb) => ipcRenderer.on('cmd', (_e, name, payload) => cb(name, payload)),\n" +
+    "  onExport: () => {},\n  onCloseConfirm: () => {},\n  closeWindow: () => {}"
+  ), 'utf8');
   const list = () => fs.readdirSync(tmp, { withFileTypes: true })
     .filter((d) => !d.name.startsWith('.') && (d.isDirectory() || /\.(md|txt)$/i.test(d.name)))
     .map((d) => ({ name: d.name, path: path.join(tmp, d.name), isDir: d.isDirectory() }));
@@ -33,7 +41,7 @@ app.whenReady().then(async () => {
 
   const win = new BrowserWindow({
     width: 1440, height: 900, show: true,
-    webPreferences: { preload: path.join(__dirname, '..', 'src', 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false }
+    webPreferences: { preload: preloadTest, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false }
   });
   await win.loadFile(path.join(__dirname, '..', 'src', 'renderer', 'index.html'));
   const js = (c) => win.webContents.executeJavaScript(c);
@@ -147,6 +155,51 @@ app.whenReady().then(async () => {
   await wait(1400);
   const splitKept = await js(`document.getElementById('editor-pane').getBoundingClientRect().width / document.getElementById('workspace').getBoundingClientRect().width`);
   check('重启后分栏比例恢复', Math.abs(splitKept - 0.62) < 0.03, String(splitKept));
+
+  /* 9. 编辑模式 + 大纲：预览隐藏后编辑器应占满剩余宽度，不能留白 */
+  await js(`(() => {
+    const ws = document.getElementById('workspace');
+    const rect = ws.getBoundingClientRect();
+    const sp = document.getElementById('splitter');
+    sp.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, clientX: rect.left + rect.width * 0.62 }));
+    document.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: rect.left + rect.width * 0.45 }));
+    document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  })()`);
+  await js(`document.querySelector('#mode-seg button[data-mode="edit"]').click()`);
+  await wait(200);
+  const editLayout = await js(`(() => {
+    const ws = document.getElementById('workspace');
+    const wr = ws.getBoundingClientRect();
+    const ed = document.getElementById('editor-pane').getBoundingClientRect();
+    const ol = document.getElementById('outline').getBoundingClientRect();
+    const pv = document.getElementById('preview-pane');
+    return {
+      mode: ws.dataset.mode,
+      previewDisplay: getComputedStyle(pv).display,
+      editorWidth: Math.round(ed.width),
+      gapToOutline: Math.round(ol.left - ed.right),
+      gapToRight: Math.round(wr.right - ol.right)
+    };
+  })()`);
+  check('编辑模式+大纲时编辑器填满剩余宽度', editLayout.mode === 'edit' && editLayout.previewDisplay === 'none'
+    && editLayout.gapToOutline <= 2 && editLayout.gapToOutline >= -1
+    && editLayout.gapToRight <= 2 && editLayout.gapToRight >= -1,
+    JSON.stringify(editLayout));
+
+  /* 10. 从编辑模式切回分栏：保留之前的分栏比例，预览恢复 */
+  await js(`document.querySelector('#mode-seg button[data-mode="split"]').click()`);
+  await wait(200);
+  const splitBack = await js(`(() => {
+    const ws = document.getElementById('workspace');
+    const pv = document.getElementById('preview-pane');
+    return {
+      mode: ws.dataset.mode,
+      previewDisplay: getComputedStyle(pv).display,
+      ratio: document.getElementById('editor-pane').getBoundingClientRect().width / ws.getBoundingClientRect().width
+    };
+  })()`);
+  check('切回分栏恢复预览并保留比例', splitBack.mode === 'split' && splitBack.previewDisplay !== 'none'
+    && Math.abs(splitBack.ratio - 0.45) < 0.03, JSON.stringify(splitBack));
 
   console.log('\n==== 面板宽度测试：通过 ' + pass + '，失败 ' + fail + ' ====');
   fs.rmSync(tmp, { recursive: true, force: true });

@@ -538,6 +538,8 @@ html[data-theme="dark"] .seg button.active { background: var(--bg-active); }
 /* 模式切换 */
 .workspace[data-mode="edit"] .preview-pane,
 .workspace[data-mode="edit"] .splitter { display: none; }
+/* 编辑模式隐藏预览后，覆盖分栏拖拽写入的行内 flex 宽度，避免右侧留白 */
+.workspace[data-mode="edit"] .editor-pane { flex: 1 1 0 !important; }
 .workspace[data-mode="read"] .editor-pane,
 .workspace[data-mode="read"] .splitter { display: none; }
 

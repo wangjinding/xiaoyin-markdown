@@ -132,7 +132,7 @@ npx electron tools/migrationtest.js
 npx electron tools/closetest.js
 ```
 
-验证目录/大纲宽度拖拽与记忆（14 项）：
+验证目录/大纲宽度拖拽与记忆、编辑模式+大纲不留白（18 项）：
 
 ```bash
 npx electron tools/paneltest.js
