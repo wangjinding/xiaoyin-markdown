@@ -65,21 +65,15 @@ docker exec 1Panel-openresty-npAh nginx -s reload   # 一般不需要，静态�
 
 ## 更新安装包
 
-官网主下载项是 **Tauri 安装包**（装完 .md 默认用它打开）：
+官网主下载项是 **Windows Tauri 安装包**（装完 .md 默认用它打开），由 GitHub Actions `windows-latest` 构建：
 
 ```bash
-# 1) 交叉编译 Windows 安装包（详见仓库 README「用 Tauri 打包」）
-npx tauri build --target x86_64-pc-windows-gnu --bundles nsis
+# 1) 推送 v* 标签触发 .github/workflows/build.yml（仅 Windows），或本地 Windows 执行：
+npx tauri build --bundles nsis
 
-# 2) 发布
-R=src-tauri/target/x86_64-pc-windows-gnu/release
-cp $R/bundle/nsis/XiaoyinMarkdown_2.6.1_x64-setup.exe \
-   /opt/1panel/www/sites/<域名>/index/download/
-cp $R/xiaoyin-markdown.exe \
-   /opt/1panel/www/sites/<域名>/index/download/XiaoyinMarkdown-portable.exe
+# 2) 从 Actions artifact xiaoyin-markdown-windows 取出安装包和 .sig，发布为：
+#    download/xymd_<版本>.exe + .sig，并更新 update/latest.json
 ```
-
-旧版 Electron 构建（`XiaoyinMarkdown-win32-x64.zip`）仍保留在 `download/` 里。
 
 ## 坑
 

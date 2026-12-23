@@ -562,7 +562,7 @@
       if (!m || !m.version) return;
       document.querySelectorAll('[data-ver]').forEach((el) => { el.textContent = m.version; });
       document.querySelectorAll('[data-notes]').forEach((el) => { el.textContent = m.notes || ''; });
-      // 下载文件名带版本号：xymd_2.6.2.exe / xymd_2.6.2_portable.exe
+      // 下载文件名带版本号：xymd_<版本>.exe
       const map = {
         setup: `xymd_${m.version}.exe`,
       };
@@ -571,13 +571,6 @@
           a.setAttribute('href', `/download/${name}`);
           a.setAttribute('download', name);
         });
-      });
-      // 清单里出现哪个平台，才显示那张下载卡（没构建过就不显示，避免 404）
-      const plats = Object.keys(m.platforms || {});
-      const has = (p) => plats.some((k) => k === p || k.startsWith(p));
-      document.querySelectorAll('[data-plat]').forEach((el) => {
-        const ok = el.dataset.plat === 'mac' ? has('darwin') : has('linux');
-        el.hidden = !ok;
       });
     })
     .catch(() => {});

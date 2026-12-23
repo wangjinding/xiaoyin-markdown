@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""把三端构建产物发布到官网，并生成/合并升级清单。
+"""把 Windows 构建产物发布到官网，并生成升级清单。
 
 用法：
-    python3 tools/release/publish.py --notes-file notes.txt          # 自动扫描全部产物
+    python3 tools/release/publish.py --notes-file notes.txt
     python3 tools/release/publish.py --notes "一句话" --dry-run
 
-自动识别（存在哪些就发哪些，都按平台归位）：
-  Windows  target/x86_64-pc-windows-gnu/release/bundle/nsis/*x64-setup.exe
-  Linux    target/release/bundle/{appimage/*.AppImage, deb/*.deb}
-  macOS    target/<triple>/release/bundle/{macos/*.app.tar.gz, dmg/*.dmg}
-
-升级清单是**合并**的：只更新这次扫到的平台，其它平台的条目原样保留
-（这样在 Windows 上发版不会把 macOS 的那条冲掉）。
+自动识别 Windows NSIS 安装包：
+  target/release/bundle/nsis/*x64-setup.exe
 
 客户端拉取：https://xymd.wangjinding.com/update/latest.json
 """
@@ -20,7 +15,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import platform as _py_platform
 import re
 import shutil
 import sys
@@ -65,7 +59,7 @@ def artifact_version(path: Path) -> str | None:
 
 
 def collect():
-    """返回 [{platform, artifact, sig, dl_name}]，只包含本机实际构建出来的。
+    """返回 Windows 构建产物 [{platform, artifact, sig, ext}]。
 
     只收**版本号对得上**的产物 —— 否则上一版留在 target/ 里的旧包会被
     改名成新版本发出去（清单写新版本、二进制还是旧版，升级会静默失败）。
@@ -75,30 +69,10 @@ def collect():
 
     # ── Windows ──
     exe = find_one([
-        "x86_64-pc-windows-gnu/release/bundle/nsis/*_x64-setup.exe",
         "release/bundle/nsis/*_x64-setup.exe",
     ])
     if exe:
         found.append({"platform": "windows-x86_64", "artifact": exe, "sig": Path(str(exe) + ".sig"), "ext": ".exe"})
-
-    # ── Linux（updater 只认 AppImage，deb 额外给人手装）──
-    appimg = find_one(["release/bundle/appimage/*.AppImage", "*/release/bundle/appimage/*.AppImage"])
-    if appimg:
-        found.append({"platform": "linux-x86_64", "artifact": appimg, "sig": Path(str(appimg) + ".sig"), "ext": ".AppImage"})
-    deb = find_one(["release/bundle/deb/*.deb", "*/release/bundle/deb/*.deb"])
-    if deb:
-        found.append({"platform": "linux-deb", "artifact": deb, "sig": None, "ext": ".deb"})
-
-    # ── macOS（Intel / Apple Silicon 各一份）──
-    for triple, key in (("aarch64-apple-darwin", "darwin-aarch64"), ("x86_64-apple-darwin", "darwin-x86_64")):
-        tar = find_one([f"{triple}/release/bundle/macos/*.app.tar.gz",
-                        f"*/{triple}/release/bundle/macos/*.app.tar.gz"])
-        if tar:
-            found.append({"platform": key, "artifact": tar, "sig": Path(str(tar) + ".sig"), "ext": ".app.tar.gz"})
-        dmg = find_one([f"{triple}/release/bundle/dmg/*.dmg", f"*/{triple}/release/bundle/dmg/*.dmg"])
-        if dmg:
-            arch = "aarch64" if "aarch64" in triple else "x64"
-            found.append({"platform": f"{key}-dmg", "artifact": dmg, "sig": None, "ext": f"_{arch}.dmg"})
 
     # 过滤掉版本对不上的旧产物
     kept = []
@@ -126,17 +100,9 @@ def main() -> int:
         print("❌ 没找到任何构建产物（先跑 `npx tauri build`）", file=sys.stderr)
         return 1
 
-    # 现有清单（合并用）
-    manifest_path = SITE_UPDATE / "latest.json"
     manifest = {"version": version, "notes": args.notes or f"小银 Markdown v{version}",
                 "pub_date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "platforms": {}}
-    if manifest_path.exists():
-        try:
-            old = json.loads(manifest_path.read_text(encoding="utf-8"))
-            manifest["platforms"] = old.get("platforms", {})
-        except Exception:
-            pass
 
     print(f"  版本: {version}\n")
     for it in items:
@@ -144,15 +110,8 @@ def main() -> int:
         size = art.stat().st_size
         digest = sha256(art)
 
-        # 落地文件名：xymd_<版本>[_arch].<ext>
-        if it["platform"] == "windows-x86_64":
-            dl = f"xymd_{version}{it['ext']}"
-        elif it["platform"] == "linux-x86_64":
-            dl = f"xymd_{version}_amd64{it['ext']}"
-        elif it["platform"] == "linux-deb":
-            dl = f"xymd_{version}_amd64{it['ext']}"
-        else:
-            dl = f"xymd_{version}{it['ext']}"
+        # 落地文件名：xymd_<版本>.exe
+        dl = f"xymd_{version}{it['ext']}"
 
         url = f"{BASE_URL}/download/{dl}"
         has_updater = it["sig"] is not None and it["sig"].exists()
