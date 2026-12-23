@@ -1,13 +1,13 @@
 {
-  "version": "2.6.9",
-  "notes": "① 修复：复制文件时误报「复制失败：未知错误」（实际已复制成功）\n② 本版更换了更新签名密钥，2.6.8 及更早版本请手动下载安装一次，之后自动更新恢复\n③ 无其他功能变化",
-  "pub_date": "2026-12-09T11:31:58Z",
+  "version": "2.6.10",
+  "notes": "① 修复：切换到「编辑」模式并显示章节大纲时，编辑区没有占满窗口、右侧留空（切回分栏仍保留原比例）\n② 本版起仅支持 Windows，macOS / Linux 版本不再提供\n③ 2.6.9 用户需手动下载安装一次 2.6.10（签名密钥已恢复为 2.6.8 密钥）；2.6.8 及更早版本可自动升级",
+  "pub_date": "2026-12-23T06:10:14Z",
   "platforms": {
     "windows-x86_64": {
-      "size": 2025149,
-      "sha256": "8b341303a40c7c75812344d464effa5247caa6667ad65919f18a87f7faf309b0",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSSjJBRU9ONXRvVTVNU3BiY2gvTm1jd2lQSmlGdXJWT2pJSjAwbVhxRmRGcGUweEpUWHhKUzNYaG1tK2V2VVVpM0c5ZGJGWGRXK0JpT1IrclJSVEpxZ0FJdkhUUDRSOWdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODE1Mzk5CWZpbGU6WGlhb3lpbk1hcmtkb3duXzIuNi45X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyLjYuOQowaFBIdWNlQ24yeTIyeWh1ZFhZTFA1TUMwa0EzZkZPdXFRVEgzODV3VUpnWUdsSFREOVBON3dldG8yQUtxUmVhcXhLKzFlZ0NmYU5nb25xYk5jNFZDZz09Cg==",
-      "url": "https://xymd.wangjinding.com/download/xymd_2.6.9.exe"
+      "size": 2024103,
+      "sha256": "ba3509bb4e22490bd95f7ab5395a2b4c974d492f71d6837f6ddead6e5e100154",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVScHZodUZhcDduMVdWU2ExRkJBcEpPWjIvR0FZVHMxbUJMODRKck9seHkvOG9reXR2clN6RFNicmlsWEhJNWRsaVJLUmZxMnR5bkRGTzVBMmhHaTh1eUpWaGZJVlQrMXdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDA2MDUxCWZpbGU6WGlhb3lpbk1hcmtkb3duXzIuNi4xMF94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi42LjEwClNvSzZ2WXgwamtRTFFXa1U4bXNaNXNUVlpTVlpLSW1oemZHWURDRWltK2oyUEhHaklET1FQMjVVSEd0ZWF0S1k3Y1dISDNDNHNpSWJxMWVacmw4YkJBPT0K",
+      "url": "https://xymd.wangjinding.com/download/xymd_2.6.10.exe"
     }
   }
 }
